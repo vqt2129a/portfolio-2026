@@ -152,13 +152,11 @@ export default function ProjectsSection({ animating }: ProjectsSectionProps) {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   useEffect(() => {
-    if (selectedProject) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    const contentLayer = document.querySelector(".onepage-content-layer") as HTMLElement | null;
+    if (!contentLayer) return;
+    contentLayer.style.overflowY = selectedProject ? "hidden" : "";
     return () => {
-      document.body.style.overflow = "unset";
+      contentLayer.style.overflowY = "";
     };
   }, [selectedProject]);
 

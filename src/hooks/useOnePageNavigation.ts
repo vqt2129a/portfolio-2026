@@ -46,11 +46,15 @@ export function useOnePageNavigation() {
     const getContentLayer = () =>
       document.querySelector(".onepage-content-layer") as HTMLElement | null;
 
-    const isScrolledToTop = (el: HTMLElement) => el.scrollTop <= 1;
+    const EDGE_TOLERANCE = 8;
+    const isScrolledToTop = (el: HTMLElement) => el.scrollTop <= EDGE_TOLERANCE;
     const isScrolledToBottom = (el: HTMLElement) =>
-      el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+      Math.ceil(el.scrollTop + el.clientHeight) >= el.scrollHeight - EDGE_TOLERANCE;
 
     const onWheel = (event: WheelEvent) => {
+      // Let modal scroll normally when open
+      if (document.querySelector(".proj-modal-overlay")) return;
+
       const contentLayer = getContentLayer();
       if (!contentLayer) return;
 
@@ -59,10 +63,20 @@ export function useOnePageNavigation() {
       const goingUp = event.deltaY < 0;
 
       // If content is scrollable and not at edge, let native scroll happen
-      const hasOverflow = contentLayer.scrollHeight > contentLayer.clientHeight + 2;
+      const hasOverflow = contentLayer.scrollHeight > contentLayer.clientHeight + EDGE_TOLERANCE;
       if (hasOverflow) {
-        if (goingDown && !isScrolledToBottom(contentLayer)) return;
-        if (goingUp && !isScrolledToTop(contentLayer)) return;
+        if (goingDown && !isScrolledToBottom(contentLayer)) {
+          if (!contentLayer.contains(event.target as Node)) {
+            contentLayer.scrollTop += event.deltaY;
+          }
+          return;
+        }
+        if (goingUp && !isScrolledToTop(contentLayer)) {
+          if (!contentLayer.contains(event.target as Node)) {
+            contentLayer.scrollTop += event.deltaY;
+          }
+          return;
+        }
       }
 
       event.preventDefault();
