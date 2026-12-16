@@ -468,10 +468,12 @@
   .proj-container {
     max-width: 960px;
     padding: 1.25rem 1.5rem;
+    margin-top: auto;
+    margin-bottom: auto;
   }
 
   .proj-wrapper {
-    justify-content: center;
+    justify-content: flex-start;
   }
 }
 
@@ -496,8 +498,9 @@
 
 /* Special case for very short desktop screens */
 @media (max-height: 800px) and (min-width: 992px) {
-  .proj-container {
-    max-height: calc(100vh - 100px);
+  .proj-wrapper {
+    padding-top: 1.5rem;
+    padding-bottom: 4rem;
   }
 
   .proj-heading {

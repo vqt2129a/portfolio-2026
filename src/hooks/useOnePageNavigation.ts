@@ -46,7 +46,7 @@ export function useOnePageNavigation() {
     const getContentLayer = () =>
       document.querySelector(".onepage-content-layer") as HTMLElement | null;
 
-    const EDGE_TOLERANCE = 8;
+    const EDGE_TOLERANCE = 16;
     const isScrolledToTop = (el: HTMLElement) => el.scrollTop <= EDGE_TOLERANCE;
     const isScrolledToBottom = (el: HTMLElement) =>
       Math.ceil(el.scrollTop + el.clientHeight) >= el.scrollHeight - EDGE_TOLERANCE;

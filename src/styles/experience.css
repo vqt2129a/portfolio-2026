@@ -288,8 +288,13 @@
     padding: 1.25rem 1.75rem;
   }
 
+  .exp-container {
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+
   .exp-wrapper {
-    justify-content: center;
+    justify-content: flex-start;
   }
 }
 
@@ -302,8 +307,8 @@
 
 @media (max-height: 900px) {
   .exp-wrapper {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
   }
 
   .exp-timeline {
