@@ -200,7 +200,21 @@
 }
 
 .proj-modal-icon {
-  font-size: 2.4rem;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(52, 245, 192, 0.08);
+  border: 1px solid rgba(111, 255, 217, 0.22);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.proj-modal-icon svg {
+  width: 22px;
+  height: 22px;
 }
 
 .proj-modal-name {
@@ -277,9 +291,22 @@
 }
 
 .proj-card-icon {
-  font-size: 1.6rem;
-  line-height: 1;
-  filter: grayscale(0.2);
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(52, 245, 192, 0.08);
+  border: 1px solid rgba(111, 255, 217, 0.2);
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.proj-card:hover .proj-card-icon {
+  transform: scale(1.05);
+  border-color: rgba(111, 255, 217, 0.42);
 }
 
 .proj-card-links {
@@ -377,7 +404,8 @@
   }
 
   .proj-modal-icon {
-    font-size: 1.8rem;
+    width: 40px;
+    height: 40px;
   }
 
   .proj-modal-name {
