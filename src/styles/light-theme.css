@@ -1,0 +1,427 @@
+/* ═══════════════════════════════════════════════════════
+   THEME TOGGLE BUTTON (DARK DEFAULT + LIGHT OVERRIDE)
+   ═══════════════════════════════════════════════════════ */
+
+.scroll-indicator {
+  display: none;
+}
+
+.onepage-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 6px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(111, 255, 217, 0.35);
+  background: rgba(111, 255, 217, 0.06);
+  color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.onepage-theme-toggle:hover {
+  background: rgba(111, 255, 217, 0.14);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 255, 170, 0.22);
+}
+
+@media (max-width: 575px) {
+  .onepage-theme-toggle {
+    width: 26px;
+    height: 26px;
+    margin-left: 3px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   CLEAN LIGHT THEME (WHITE BG + DEEP NAVY + ROUNDED FONT)
+   ═══════════════════════════════════════════════════════ */
+
+:root[data-theme="light"] {
+  --bg-deep: #f8fafc;
+  --bg-mid: #ffffff;
+  --line: rgba(30, 58, 138, 0.14);
+  --line-soft: rgba(30, 58, 138, 0.07);
+  --text-main: #0f2547;
+  --text-subtle: #475569;
+  --accent: #1d4ed8;
+  --accent-strong: #1e3a8a;
+  --light-card-bg: rgba(255, 255, 255, 0.88);
+  --light-shadow-sm: 0 4px 16px -4px rgba(15, 37, 71, 0.06);
+  --light-shadow-md: 0 12px 32px -8px rgba(15, 37, 71, 0.11);
+  --font-rounded: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root[data-theme="light"] body,
+:root[data-theme="light"] .onepage-nav-item,
+:root[data-theme="light"] .onepage-cta-btn,
+:root[data-theme="light"] .hero-typed-text,
+:root[data-theme="light"] .hero-scroll-text,
+:root[data-theme="light"] .about-label,
+:root[data-theme="light"] .about-link-btn,
+:root[data-theme="light"] .about-panel-title,
+:root[data-theme="light"] .about-chip,
+:root[data-theme="light"] .exp-label,
+:root[data-theme="light"] .exp-card-period,
+:root[data-theme="light"] .exp-company-link,
+:root[data-theme="light"] .exp-tech-tag,
+:root[data-theme="light"] .proj-label,
+:root[data-theme="light"] .proj-view-more,
+:root[data-theme="light"] .proj-modal-btn,
+:root[data-theme="light"] .proj-tech-tag {
+  font-family: var(--font-rounded);
+}
+
+/* Layout & Background */
+:root[data-theme="light"] .onepage-main {
+  background: #ffffff;
+}
+
+:root[data-theme="light"] .onepage-grid-overlay {
+  background-image:
+    linear-gradient(rgba(30, 64, 175, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 64, 175, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+:root[data-theme="light"] .about-highlight-item,
+:root[data-theme="light"] .about-panel,
+:root[data-theme="light"] .exp-card,
+:root[data-theme="light"] .proj-card {
+  background: #ffffff;
+}
+
+/* Navbar */
+:root[data-theme="light"] .onepage-nav {
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(30, 58, 138, 0.09);
+}
+
+:root[data-theme="light"] .onepage-nav::after {
+  background: linear-gradient(90deg, transparent, rgba(29, 78, 216, 0.18), rgba(30, 58, 138, 0.12), transparent);
+}
+
+:root[data-theme="light"] .onepage-nav-item {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+:root[data-theme="light"] .onepage-nav-item:hover {
+  color: var(--text-main);
+  background: rgba(15, 37, 71, 0.05);
+}
+
+:root[data-theme="light"] .onepage-nav-item.active {
+  color: var(--accent);
+  background: rgba(29, 78, 216, 0.08);
+}
+
+:root[data-theme="light"] .onepage-nav-item.active::after {
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .onepage-cta-btn {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  border-radius: 7px;
+}
+
+:root[data-theme="light"] .onepage-cta-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.22);
+}
+
+:root[data-theme="light"] .onepage-theme-toggle {
+  border-color: rgba(30, 58, 138, 0.2);
+  background: rgba(29, 78, 216, 0.06);
+  color: var(--accent-strong);
+}
+
+:root[data-theme="light"] .onepage-theme-toggle:hover {
+  background: rgba(29, 78, 216, 0.13);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.15);
+}
+
+/* Hero */
+:root[data-theme="light"] .hero-name {
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+:root[data-theme="light"] .hero-glitch {
+  animation: fadeUp 0.7s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:root[data-theme="light"] .hero-typed {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(29, 78, 216, 0.07);
+  border: 1px solid rgba(29, 78, 216, 0.16);
+}
+
+:root[data-theme="light"] .hero-typed-text {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+:root[data-theme="light"] .hero-scroll-text {
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(30, 58, 138, 0.55);
+}
+
+:root[data-theme="light"] .hero-mouse {
+  border-color: rgba(30, 58, 138, 0.3);
+}
+
+/* Section Badges & Headings */
+:root[data-theme="light"] .about-label,
+:root[data-theme="light"] .exp-label,
+:root[data-theme="light"] .proj-label {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  background: rgba(29, 78, 216, 0.07);
+  border-color: rgba(29, 78, 216, 0.2);
+}
+
+:root[data-theme="light"] .about-heading,
+:root[data-theme="light"] .exp-heading,
+:root[data-theme="light"] .proj-heading {
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+:root[data-theme="light"] .about-heading span,
+:root[data-theme="light"] .exp-heading span,
+:root[data-theme="light"] .proj-heading span {
+  background: linear-gradient(90deg, var(--accent-strong), #2563eb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* About Cards & Chips */
+:root[data-theme="light"] .about-highlight-item,
+:root[data-theme="light"] .about-panel {
+  background: var(--light-card-bg);
+  border-color: var(--line);
+  box-shadow: var(--light-shadow-sm);
+}
+
+:root[data-theme="light"] .about-highlight-item:hover {
+  border-color: rgba(29, 78, 216, 0.35);
+  box-shadow: var(--light-shadow-md);
+}
+
+:root[data-theme="light"] .about-highlight-value {
+  color: var(--accent-strong);
+}
+
+:root[data-theme="light"] .about-highlight-label {
+  color: #64748b;
+  font-weight: 500;
+}
+
+:root[data-theme="light"] .about-link-btn {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-color: rgba(30, 58, 138, 0.22);
+  color: var(--text-main);
+  background: #ffffff;
+  box-shadow: var(--light-shadow-sm);
+}
+
+:root[data-theme="light"] .about-link-btn.about-link-primary {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .about-link-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(29, 78, 216, 0.05);
+  box-shadow: var(--light-shadow-md);
+}
+
+:root[data-theme="light"] .about-link-btn.about-link-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .about-panel-title {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .about-focus-list li::before {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .about-chip,
+:root[data-theme="light"] .exp-tech-tag,
+:root[data-theme="light"] .proj-tech-tag {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--accent-strong);
+  background: rgba(29, 78, 216, 0.06);
+  border-color: rgba(29, 78, 216, 0.18);
+}
+
+:root[data-theme="light"] .about-chip:hover {
+  border-color: rgba(29, 78, 216, 0.45);
+  background: rgba(29, 78, 216, 0.12);
+}
+
+/* Experience Section */
+:root[data-theme="light"] .exp-card {
+  background: var(--light-card-bg);
+  border-color: var(--line);
+  box-shadow: var(--light-shadow-sm);
+}
+
+:root[data-theme="light"] .exp-card:hover {
+  border-color: rgba(29, 78, 216, 0.32);
+  box-shadow: var(--light-shadow-md);
+}
+
+:root[data-theme="light"] .exp-card-period {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .exp-company-link {
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(29, 78, 216, 0.06);
+  border-color: rgba(29, 78, 216, 0.2);
+}
+
+:root[data-theme="light"] .exp-company-link:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .exp-card-role {
+  color: #64748b;
+  font-style: normal;
+  font-weight: 500;
+}
+
+:root[data-theme="light"] .exp-card-right::before {
+  background: linear-gradient(180deg, var(--accent), rgba(29, 78, 216, 0.12));
+}
+
+:root[data-theme="light"] .exp-project-chip {
+  background: #f8fafc;
+  border: 1px solid rgba(30, 58, 138, 0.08);
+}
+
+:root[data-theme="light"] .exp-project-chip:hover {
+  background: #f1f5f9;
+}
+
+:root[data-theme="light"] .exp-project-name {
+  color: var(--text-main);
+}
+
+:root[data-theme="light"] .exp-project-dot {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+/* Projects Section & Modal */
+:root[data-theme="light"] .proj-card {
+  background: var(--light-card-bg);
+  border-color: var(--line);
+  box-shadow: var(--light-shadow-sm);
+}
+
+:root[data-theme="light"] .proj-card:hover {
+  border-color: rgba(29, 78, 216, 0.35);
+  box-shadow: var(--light-shadow-md);
+}
+
+:root[data-theme="light"] .proj-view-more {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+:root[data-theme="light"] .proj-link {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .proj-modal-overlay {
+  background: rgba(15, 23, 42, 0.42);
+}
+
+:root[data-theme="light"] .proj-modal-content {
+  background: #ffffff;
+  border-color: rgba(30, 58, 138, 0.14);
+  box-shadow: 0 24px 64px rgba(15, 37, 71, 0.18);
+}
+
+:root[data-theme="light"] .proj-modal-close {
+  background: #f1f5f9;
+  border-color: rgba(30, 58, 138, 0.12);
+  color: #475569;
+}
+
+:root[data-theme="light"] .proj-modal-close:hover {
+  background: rgba(29, 78, 216, 0.1);
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .proj-modal-name {
+  background: none;
+  -webkit-text-fill-color: var(--text-main);
+  color: var(--text-main);
+}
+
+:root[data-theme="light"] .proj-modal-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+:root[data-theme="light"] .proj-modal-btn {
+  font-weight: 600;
+}
+
+:root[data-theme="light"] .proj-modal-btn.github {
+  background: #f8fafc;
+  border-color: rgba(30, 58, 138, 0.2);
+  color: var(--text-main);
+}
+
+:root[data-theme="light"] .proj-modal-btn.github:hover {
+  background: rgba(29, 78, 216, 0.08);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .proj-modal-btn.demo {
+  background: var(--accent-strong);
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .proj-modal-btn.demo:hover {
+  background: var(--accent);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.28);
+}
