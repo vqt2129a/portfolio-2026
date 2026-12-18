@@ -1,0 +1,637 @@
+/* ═══════════════════════════════════════════════════════
+   VIETNAMESE TYPOGRAPHY & SEGMENTED LANGUAGE SWITCHER
+   ═══════════════════════════════════════════════════════ */
+
+:root[data-lang="vi"] body {
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", -apple-system, sans-serif;
+}
+
+:root[data-lang="vi"] .onepage-nav-item,
+:root[data-lang="vi"] .onepage-cta-btn,
+:root[data-lang="vi"] .hero-typed-text,
+:root[data-lang="vi"] .hero-scroll-text,
+:root[data-lang="vi"] .about-label,
+:root[data-lang="vi"] .about-link-btn,
+:root[data-lang="vi"] .about-panel-title,
+:root[data-lang="vi"] .about-chip,
+:root[data-lang="vi"] .exp-label,
+:root[data-lang="vi"] .exp-card-period,
+:root[data-lang="vi"] .exp-company-link,
+:root[data-lang="vi"] .exp-tech-tag,
+:root[data-lang="vi"] .proj-label,
+:root[data-lang="vi"] .proj-view-more,
+:root[data-lang="vi"] .proj-modal-btn,
+:root[data-lang="vi"] .proj-tech-tag {
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+:root[data-lang="vi"] .hero-name {
+  line-height: 1.14;
+}
+
+.onepage-cta-btn {
+  cursor: pointer;
+}
+
+/* Segmented Pill Toggle: [ English | Tiếng Việt ] */
+.onepage-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  margin-left: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(111, 255, 217, 0.28);
+  background: rgba(8, 30, 38, 0.72);
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.onepage-lang-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.56);
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.22s ease;
+}
+
+.onepage-lang-btn:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.onepage-lang-btn.active {
+  background: var(--accent);
+  color: #03171d;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(52, 245, 192, 0.28);
+}
+
+.onepage-lang-btn .lang-short {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .onepage-lang-btn .lang-full {
+    display: none;
+  }
+
+  .onepage-lang-btn .lang-short {
+    display: inline;
+  }
+
+  .onepage-lang-btn {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 575px) {
+  .onepage-lang-switch {
+    margin-left: 3px;
+    padding: 1.5px;
+  }
+
+  .onepage-lang-btn {
+    font-size: 8.5px;
+    padding: 4px 6px;
+  }
+
+  :root[data-lang="vi"] .onepage-nav-item {
+    letter-spacing: 0.02em;
+    padding: 6px 4px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   HERO QUICK-SAVE CONTACT BAR (3 CARDS, 1-CLICK COPY)
+   ═══════════════════════════════════════════════════════ */
+
+.hero-content {
+  min-height: 100%;
+  height: auto;
+  padding: 28px 20px 80px;
+}
+
+.hero-center {
+  width: 100%;
+  max-width: 960px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.hero-contact-grid {
+  width: 100%;
+  max-width: 940px;
+  margin-top: 1.15rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  text-align: left;
+  animation: fadeUp 0.7s 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (min-width: 860px) {
+  .hero-contact-grid {
+    grid-template-columns: 0.96fr 0.96fr 1.24fr;
+    gap: 0.8rem;
+  }
+}
+
+@media (max-width: 859px) {
+  .hero-contact-grid {
+    max-width: 430px;
+  }
+}
+
+.hero-contact-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(111, 255, 217, 0.18);
+  background: linear-gradient(
+    145deg,
+    rgba(14, 52, 64, 0.52),
+    rgba(6, 24, 34, 0.66)
+  );
+  backdrop-filter: blur(10px);
+  color: var(--text-main);
+  font-family: inherit;
+  text-align: left;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.hero-contact-card.is-copyable {
+  cursor: pointer;
+}
+
+.hero-contact-card.is-copyable:hover {
+  border-color: rgba(111, 255, 217, 0.48);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 255, 170, 0.12);
+}
+
+.hero-contact-card.is-copied {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(52, 245, 192, 0.25),
+    0 8px 24px rgba(52, 245, 192, 0.16);
+}
+
+.hero-contact-label {
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(201, 229, 224, 0.58);
+  line-height: 1.2;
+}
+
+.hero-contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.hero-contact-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-main);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-contact-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-contact-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.hero-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #34f5c0;
+  box-shadow: 0 0 10px rgba(52, 245, 192, 0.75);
+  flex-shrink: 0;
+}
+
+.hero-copy-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(111, 255, 217, 0.2);
+  background: rgba(52, 245, 192, 0.08);
+  color: rgba(201, 229, 224, 0.78);
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.hero-contact-card.is-copyable:hover .hero-copy-badge {
+  color: var(--accent);
+  border-color: rgba(111, 255, 217, 0.42);
+  background: rgba(52, 245, 192, 0.14);
+}
+
+.hero-contact-card.is-copied .hero-copy-badge {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #03171d;
+  font-weight: 700;
+}
+
+.hero-copied-text {
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+@media (max-height: 700px) {
+  .hero-content {
+    padding-bottom: 36px;
+  }
+
+  .hero-scroll-indicator {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   CONTACT QUICK-SAVE & CONNECT MODAL
+   ═══════════════════════════════════════════════════════ */
+
+.contact-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(3, 11, 15, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: modalFadeIn 0.25s ease forwards;
+}
+
+.contact-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 1.25rem;
+  padding: 1.85rem;
+  border: 1px solid rgba(111, 255, 217, 0.26);
+  background: linear-gradient(
+    165deg,
+    rgba(14, 46, 56, 0.96),
+    rgba(6, 20, 28, 0.99)
+  );
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  animation: modalSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.contact-modal-badge {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(16, 53, 59, 0.45);
+  color: var(--accent);
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact-modal-title {
+  margin: 0.65rem 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.contact-modal-subtitle {
+  margin: 0 0 1.15rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-subtle);
+}
+
+.contact-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.contact-modal-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(111, 255, 217, 0.18);
+  background: rgba(10, 36, 46, 0.6);
+  color: var(--text-main);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.contact-modal-row.is-static {
+  cursor: default;
+}
+
+.contact-modal-row:not(.is-static):hover {
+  border-color: rgba(111, 255, 217, 0.48);
+  background: rgba(16, 54, 66, 0.72);
+}
+
+.contact-modal-row.is-copied {
+  border-color: var(--accent);
+}
+
+.contact-modal-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.contact-modal-row-label {
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(201, 229, 224, 0.56);
+}
+
+.contact-modal-row-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-modal-row-val svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.contact-modal-copy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.36rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(111, 255, 217, 0.24);
+  background: rgba(52, 245, 192, 0.08);
+  color: var(--accent);
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.contact-modal-row.is-copied .contact-modal-copy-pill {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #03171d;
+  font-weight: 700;
+}
+
+.contact-modal-actions {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.contact-action-btn {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(111, 255, 217, 0.28);
+  background: rgba(111, 255, 217, 0.07);
+  color: var(--accent);
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.22s ease;
+}
+
+.contact-action-btn:hover {
+  border-color: var(--accent);
+  background: rgba(111, 255, 217, 0.16);
+  transform: translateY(-1px);
+}
+
+.contact-action-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #03171d;
+  font-weight: 700;
+}
+
+.contact-action-btn.primary:hover {
+  opacity: 0.94;
+  box-shadow: 0 6px 18px rgba(52, 245, 192, 0.28);
+}
+
+/* ═══════════════════════════════════════════════════════
+   LIGHT THEME OVERRIDES FOR LANGUAGE SWITCH & CONTACT UI
+   ═══════════════════════════════════════════════════════ */
+
+:root[data-theme="light"] .onepage-lang-switch {
+  background: #f1f5f9;
+  border-color: rgba(30, 58, 138, 0.16);
+}
+
+:root[data-theme="light"] .onepage-lang-btn {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .onepage-lang-btn:hover {
+  color: var(--text-main);
+}
+
+:root[data-theme="light"] .onepage-lang-btn.active {
+  background: var(--accent-strong);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.22);
+}
+
+:root[data-theme="light"] .hero-contact-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(30, 58, 138, 0.14);
+  box-shadow: 0 4px 16px -4px rgba(15, 37, 71, 0.06);
+}
+
+:root[data-theme="light"] .hero-contact-card.is-copyable:hover {
+  border-color: rgba(29, 78, 216, 0.38);
+  box-shadow: 0 12px 28px -8px rgba(15, 37, 71, 0.12);
+}
+
+:root[data-theme="light"] .hero-contact-card.is-copied {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(29, 78, 216, 0.2),
+    0 10px 24px -6px rgba(29, 78, 216, 0.16);
+}
+
+:root[data-theme="light"] .hero-contact-label {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .hero-contact-value {
+  color: var(--text-main);
+}
+
+:root[data-theme="light"] .hero-contact-icon {
+  color: var(--accent-strong);
+}
+
+:root[data-theme="light"] .hero-status-dot {
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+:root[data-theme="light"] .hero-copy-badge {
+  background: #f8fafc;
+  border-color: rgba(30, 58, 138, 0.15);
+  color: #64748b;
+}
+
+:root[data-theme="light"] .hero-contact-card.is-copyable:hover .hero-copy-badge {
+  background: rgba(29, 78, 216, 0.08);
+  border-color: rgba(29, 78, 216, 0.3);
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .hero-contact-card.is-copied .hero-copy-badge {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .contact-modal-overlay {
+  background: rgba(15, 23, 42, 0.42);
+}
+
+:root[data-theme="light"] .contact-modal-card {
+  background: #ffffff;
+  border-color: rgba(30, 58, 138, 0.14);
+  box-shadow: 0 24px 64px rgba(15, 37, 71, 0.18);
+}
+
+:root[data-theme="light"] .contact-modal-badge {
+  background: rgba(29, 78, 216, 0.08);
+  border-color: rgba(29, 78, 216, 0.2);
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .contact-modal-row {
+  background: #f8fafc;
+  border-color: rgba(30, 58, 138, 0.12);
+}
+
+:root[data-theme="light"] .contact-modal-row:not(.is-static):hover {
+  background: #f1f5f9;
+  border-color: rgba(29, 78, 216, 0.35);
+}
+
+:root[data-theme="light"] .contact-modal-row.is-copied {
+  border-color: var(--accent);
+  background: rgba(29, 78, 216, 0.04);
+}
+
+:root[data-theme="light"] .contact-modal-row-label {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .contact-modal-row-val svg {
+  color: var(--accent-strong);
+}
+
+:root[data-theme="light"] .contact-modal-copy-pill {
+  background: #ffffff;
+  border-color: rgba(30, 58, 138, 0.18);
+  color: var(--accent-strong);
+}
+
+:root[data-theme="light"] .contact-modal-row.is-copied .contact-modal-copy-pill {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .contact-action-btn {
+  background: #f8fafc;
+  border-color: rgba(30, 58, 138, 0.2);
+  color: var(--text-main);
+}
+
+:root[data-theme="light"] .contact-action-btn:hover {
+  background: rgba(29, 78, 216, 0.07);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .contact-action-btn.primary {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .contact-action-btn.primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.24);
+}

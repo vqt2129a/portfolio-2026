@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;900&family=Share+Tech+Mono&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;900&family=Share+Tech+Mono&display=swap");
 @import "tailwindcss";
 
 @import "./styles/base.css";
@@ -8,3 +8,4 @@
 @import "./styles/experience.css";
 @import "./styles/projects.css";
 @import "./styles/light-theme.css";
+@import "./styles/contact-i18n.css";

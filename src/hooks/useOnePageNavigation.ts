@@ -53,7 +53,7 @@ export function useOnePageNavigation() {
 
     const onWheel = (event: WheelEvent) => {
       // Let modal scroll normally when open
-      if (document.querySelector(".proj-modal-overlay")) return;
+      if (document.querySelector(".proj-modal-overlay, .contact-modal-overlay")) return;
 
       const contentLayer = getContentLayer();
       if (!contentLayer) return;
